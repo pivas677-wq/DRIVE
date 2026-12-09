@@ -1,0 +1,10 @@
+plugins { id 'com.android.application' }
+def endpoint = providers.gradleProperty('DRIVE_URL').get()
+if (!(endpoint ==~ /https?:\/\/[A-Za-z0-9.:-]+\/mobile/)) throw new GradleException('Set DRIVE_URL to server URL ending /mobile')
+android {
+ namespace 'ru.drivestore.mobile'
+ compileSdk 35
+ defaultConfig { applicationId 'ru.drivestore.mobile'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0'; buildConfigField 'String', 'DRIVE_URL', '"' + endpoint + '"' }
+ buildFeatures { buildConfig true }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
